@@ -62,8 +62,9 @@ public class Student {
     public void setGrades(int[] grades) {
         this.grades = grades;
     }
-    // print method may need to be tweaked but will rock this for now
+
+    // format may need tweaking but will rock this for now
     public void print() {
-        System.out.println(this.studentID + ", " + this.firstName + ", " + this.lastName + ", " + this.email + ", " + this.age + ", " + Arrays.toString(grades));
+        System.out.println(getStudentID() + "\t" + "First Name: " + getFirstName() + "\t" + "Last Name: " + getLastName() + "\t" + "Email: " + getEmail() + "\t" + "Age: " + getAge() + "\t" + "Grades: " + Arrays.toString(getGrades()));
     }
 }
