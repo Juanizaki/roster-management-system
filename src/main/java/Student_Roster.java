@@ -2,61 +2,53 @@ import java.util.ArrayList;
 import java.util.regex.Pattern;
 
 public class Student_Roster {
-    private ArrayList<Student> classRosterArrayList = new ArrayList<>();
+    private final ArrayList<Student> classRosterArrayList = new ArrayList<>();
 
     public void add(String studentID, String firstName, String lastName, String email, int age, int grade1, int grade2, int grade3) {
-        try {
-            this.classRosterArrayList.add(new Student(studentID, firstName, lastName, email, age, new int[] {grade1, grade2, grade3}));
-        } catch (Exception e) {
-            System.out.println("Error adding student: " + studentID + " " + e);
-        }
+        Student student = new Student();
+        student.setStudentID(studentID);
+        student.setFirstName(firstName);
+        student.setLastName(lastName);
+        student.setEmail(email);
+        student.setAge(age);
+        student.setGrades(new int[] {grade1, grade2, grade3});
+        this.classRosterArrayList.add(student);
     }
 
     public void remove(String studentID) {
-        try {
-            classRosterArrayList.removeIf(student -> student.getStudentID().equals(studentID));
-        } catch (Exception e) {
-            System.out.println("Student ID does not exist: " + studentID + " " + e);
+        boolean removed = classRosterArrayList.removeIf(student -> student.getStudentID().equals(studentID));
+        if (!removed) {
+            System.out.println("Student with the following ID was not found: " + studentID);
+        } else {
+            System.out.println("Student with the following ID was removed: " + studentID);
         }
     }
 
     // noticed email is not included in req note example and may need updating if intentional
     public void print_all() {
-        try {
-            for (Student student : classRosterArrayList) {
-                student.print();
-            }
-        } catch (Exception e) {
-            System.out.println("Error printing all students: " + e);
+        for (Student student : classRosterArrayList) {
+            student.print();
         }
     }
 
     public void print_average_grade(String studentID) {
-        try {
-            for (Student student : classRosterArrayList) {
-                if (student.getStudentID().equals(studentID)) {
-                    int[] gradeArray = student.getGrades();
-                    double sum = gradeArray[0] + gradeArray[1] + gradeArray[2];
-                    double averageGrade = sum / (double) gradeArray.length;
-                    System.out.println("Average grade for student ID " + studentID + ": " + averageGrade);
-                }
+        for (Student student : classRosterArrayList) {
+            if (student.getStudentID().equals(studentID)) {
+                int[] gradeArray = student.getGrades();
+                int sum = gradeArray[0] + gradeArray[1] + gradeArray[2];
+                int averageGrade = sum / gradeArray.length;
+                System.out.println("Average grade for student ID " + studentID + ": " + averageGrade);
             }
-        } catch (Exception e) {
-            System.out.println("Error printing average grade for: " + studentID + " " + e);
         }
     }
 
     // using regex and pattern here for matching
     public void print_invalid_emails() {
         final Pattern EMAIL_PATTERN = Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
-        try {
-            for (Student student : classRosterArrayList) {
-                if (!EMAIL_PATTERN.matcher(student.getEmail()).matches()) {
-                    System.out.println("Invalid email: " + student.getEmail());
-                }
+        for (Student student : classRosterArrayList) {
+            if (!EMAIL_PATTERN.matcher(student.getEmail()).matches()) {
+                System.out.println("Invalid email: " + student.getEmail());
             }
-        } catch (Exception e) {
-            System.out.println("Error validating emails: " + e);
         }
     }
 }
