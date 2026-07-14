@@ -1,5 +1,3 @@
-import java.util.Arrays;
-
 public class Student {
     private String studentID;
     private String firstName;
@@ -65,6 +63,6 @@ public class Student {
 
     // format may need tweaking but will rock this for now
     public void print() {
-        System.out.println(getStudentID() + "\t" + "First Name: " + getFirstName() + "\t" + "Last Name: " + getLastName() + "\t" + "Email: " + getEmail() + "\t" + "Age: " + getAge() + "\t" + "Grades: " + Arrays.toString(getGrades()));
+        System.out.println(getStudentID() + "\t" + "First Name: " + getFirstName() + "\t" + "Last Name: " + getLastName() + "\t" + "Email: " + getEmail() + "\t" + "Age: " + getAge() + "\t" + "Grades: {" + getGrades()[0] + ", " + getGrades()[1] + ", " + getGrades()[2] + "}");
     }
 }
